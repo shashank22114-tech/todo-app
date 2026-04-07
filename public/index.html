@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TODO App</title>
+</head>
+<body>
+
+    <h2>TODO Application</h2>
+
+    <!-- Add Task -->
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h3>Tasks:</h3>
+    <ul id="taskList"></ul>
+
+    <script>
+        async function loadTasks() {
+            const res = await fetch("/todos");
+            const tasks = await res.json();
+
+            const list = document.getElementById("taskList");
+            list.innerHTML = "";
+
+            tasks.forEach((task, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    ${task}
+                    <form action="/delete" method="POST" style="display:inline;">
+                        <input type="hidden" name="index" value="${index}">
+                        <button type="submit">Delete</button>
+                    </form>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        loadTasks();
+    </script>
+
+</body>
+</html>
